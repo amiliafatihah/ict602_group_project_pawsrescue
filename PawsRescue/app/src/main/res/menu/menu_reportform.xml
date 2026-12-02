@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Homepage -->
+    <item
+        android:id="@+id/menu_home"
+        android:title="Homepage" />
+
+    <!-- Maps -->
+    <item
+        android:id="@+id/menu_maps"
+        android:title="Maps" />
+
+</menu>

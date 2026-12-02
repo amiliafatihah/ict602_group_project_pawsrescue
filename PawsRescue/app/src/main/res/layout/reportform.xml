@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_report">
+
+    <!-- TOOLBAR -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="#347A27"
+        app:title="Report Form"
+        app:titleTextAppearance="@style/ToolbarTitle"
+        app:titleTextColor="#FFFFFF"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- SCROLL VIEW -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="16dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- PAGE TITLE -->
+            <TextView
+                android:id="@+id/txtAbout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp"
+                android:gravity="center"
+                android:shadowColor="@color/black"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="4"
+                android:text="REPORT FORM"
+                android:textColor="#4F7942"
+                android:textSize="36sp"
+                android:textStyle="bold|italic" />
+
+            <!-- USERNAME -->
+            <TextView
+                android:id="@+id/txtUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:text="Username: default username"
+                android:textColor="#68452F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- CATEGORY TITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Category:"
+                android:textColor="#68452F"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- CATEGORY RADIO GROUP -->
+            <RadioGroup
+                android:id="@+id/radioGroupCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbNeedsHelp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Needs Help"
+                    android:textColor="#68452F"
+                    android:textSize="16sp" />
+
+                <RadioButton
+                    android:id="@+id/rbFeedingSpot"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Feeding Spot"
+                    android:textColor="#68452F"
+                    android:textSize="16sp" />
+
+                <RadioButton
+                    android:id="@+id/rbAdoption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Up for Adoption"
+                    android:textColor="#68452F"
+                    android:textSize="16sp" />
+
+            </RadioGroup>
+
+            <!-- DETAILS TITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Details:"
+                android:textColor="#68452F"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- CATEGORY 1: NEEDS HELP -->
+            <LinearLayout
+                android:id="@+id/layoutNeedsHelp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Please select the animal's condition:"
+                    android:textColor="#68452F"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <CheckBox
+                    android:id="@+id/cbInjured"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Injured"
+                    android:textColor="#68452F" />
+
+                <CheckBox
+                    android:id="@+id/cbSick"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Sick"
+                    android:textColor="#68452F" />
+
+                <CheckBox
+                    android:id="@+id/cbTrapped"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Trapped"
+                    android:textColor="#68452F" />
+
+                <CheckBox
+                    android:id="@+id/cbYoungAnimal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Very young animal that needs a rescuer"
+                    android:textColor="#68452F" />
+
+                <CheckBox
+                    android:id="@+id/cbVetUrgently"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Vet urgently"
+                    android:textColor="#68452F" />
+
+            </LinearLayout>
+
+            <!-- CATEGORY 2: FEEDING SPOT -->
+            <LinearLayout
+                android:id="@+id/layoutFeedingSpot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Feeding Spot Location"
+                    android:textColor="#68452F"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- MAP PLACEHOLDER -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#E8E8E8">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="Map Preview Will Be Added Here"
+                        android:textColor="#68452F"
+                        android:textSize="15sp" />
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- CATEGORY 3: UP FOR ADOPTION -->
+            <LinearLayout
+                android:id="@+id/layoutAdoption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="#F1E8DC"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Contact Person"
+                    android:textColor="#68452F"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtContactPerson"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Sharifah"
+                    android:textColor="#68452F"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Contact Info"
+                    android:textColor="#68452F"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtContactInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="01169422403"
+                    android:textColor="#0563C1"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
+
+            <!-- SUBMIT BUTTON -->
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="28dp"
+                android:backgroundTint="#347A27"
+                android:text="SUBMIT REPORT"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- CLEAR ALL BUTTON -->
+            <Button
+                android:id="@+id/btnClearAll"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#946747"
+                android:text="CLEAR ALL"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
