@@ -197,20 +197,17 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <!-- MAP PLACEHOLDER -->
+                <!-- GOOGLE MAPS PREVIEW -->
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginTop="10dp"
-                    android:background="#E8E8E8">
+                    android:layout_height="220dp"
+                    android:layout_marginTop="10dp">
 
-                    <TextView
+                    <androidx.fragment.app.FragmentContainerView
+                        android:id="@+id/mapPreview"
+                        android:name="com.google.android.gms.maps.SupportMapFragment"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:text="Map Preview Will Be Added Here"
-                        android:textColor="#68452F"
-                        android:textSize="15sp" />
+                        android:layout_height="match_parent" />
 
                 </FrameLayout>
 
