@@ -2,12 +2,11 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_report">
 
-    <!-- TOOLBAR -->
+    <!-- Top app bar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -21,7 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- SCROLL VIEW -->
+    <!-- Scrollable form body -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -38,7 +37,7 @@
             android:orientation="vertical"
             android:paddingBottom="24dp">
 
-            <!-- PAGE TITLE -->
+            <!-- Page heading -->
             <TextView
                 android:id="@+id/txtAbout"
                 android:layout_width="match_parent"
@@ -55,7 +54,7 @@
                 android:textSize="36sp"
                 android:textStyle="bold|italic" />
 
-            <!-- USERNAME -->
+            <!-- Active logged-in username -->
             <TextView
                 android:id="@+id/txtUsername"
                 android:layout_width="match_parent"
@@ -66,7 +65,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- CATEGORY TITLE -->
+            <!-- Category selector -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -75,7 +74,6 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- CATEGORY RADIO GROUP -->
             <RadioGroup
                 android:id="@+id/radioGroupCategory"
                 android:layout_width="match_parent"
@@ -110,10 +108,9 @@
                     android:text="Up for Adoption"
                     android:textColor="#68452F"
                     android:textSize="16sp" />
-
             </RadioGroup>
 
-            <!-- DETAILS TITLE -->
+            <!-- Dynamic details section -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -123,7 +120,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- CATEGORY 1: NEEDS HELP -->
+            <!-- 1. Needs Help checkboxes -->
             <LinearLayout
                 android:id="@+id/layoutNeedsHelp"
                 android:layout_width="match_parent"
@@ -178,10 +175,9 @@
                     android:buttonTint="#347A27"
                     android:text="Vet urgently"
                     android:textColor="#68452F" />
-
             </LinearLayout>
 
-            <!-- CATEGORY 2: FEEDING SPOT -->
+            <!-- 2. Feeding Spot checkboxes -->
             <LinearLayout
                 android:id="@+id/layoutFeedingSpot"
                 android:layout_width="match_parent"
@@ -192,87 +188,147 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Feeding Spot Location"
+                    android:text="Please select available food:"
                     android:textColor="#68452F"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <!-- GOOGLE MAPS PREVIEW -->
-                <FrameLayout
+                <CheckBox
+                    android:id="@+id/cbFoodCat"
                     android:layout_width="match_parent"
-                    android:layout_height="220dp"
-                    android:layout_marginTop="10dp">
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Food for cat"
+                    android:textColor="#68452F" />
 
-                    <androidx.fragment.app.FragmentContainerView
-                        android:id="@+id/mapPreview"
-                        android:name="com.google.android.gms.maps.SupportMapFragment"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                </FrameLayout>
-
+                <CheckBox
+                    android:id="@+id/cbFoodDog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#347A27"
+                    android:text="Food for dog"
+                    android:textColor="#68452F" />
             </LinearLayout>
 
-            <!-- CATEGORY 3: UP FOR ADOPTION -->
+            <!-- 3. Up for Adoption editable fields -->
             <LinearLayout
                 android:id="@+id/layoutAdoption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="#F1E8DC"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:background="#F1E8DC"
                 android:visibility="gone">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:text="Notes"
+                    android:textColor="#68452F"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etAdoptionNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="#FFFFFF"
+                    android:gravity="top|start"
+                    android:hint="e.g. 6 hungry kittens found"
+                    android:inputType="textMultiLine"
+                    android:minLines="2"
+                    android:padding="10dp"
+                    android:textColor="#68452F"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:text="Contact Person"
                     android:textColor="#68452F"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/txtContactPerson"
+                <EditText
+                    android:id="@+id/etContactName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Sharifah"
+                    android:layout_marginTop="6dp"
+                    android:background="#FFFFFF"
+                    android:hint="Sharifah"
+                    android:inputType="textPersonName"
+                    android:padding="10dp"
                     android:textColor="#68452F"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:text="Contact Info"
                     android:textColor="#68452F"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/txtContactInfo"
+                <EditText
+                    android:id="@+id/etContactInfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="01169422403"
+                    android:layout_marginTop="6dp"
+                    android:background="#FFFFFF"
+                    android:hint="01169422403"
+                    android:inputType="phone"
+                    android:padding="10dp"
                     android:textColor="#0563C1"
-                    android:textSize="16sp" />
-
+                    android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- SUBMIT BUTTON -->
+            <!-- Map always visible below Details so every category can pin a location -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Pin Location (tap map to place/move pin; existing pins shown):"
+                android:textColor="#68452F"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtPinnedLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="No location pinned yet"
+                android:textColor="#68452F"
+                android:textSize="14sp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="8dp">
+
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/mapPreview"
+                    android:name="com.google.android.gms.maps.SupportMapFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <!-- Submit report to MySQL -->
             <Button
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="24dp"
                 android:backgroundTint="#347A27"
                 android:text="SUBMIT REPORT"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- CLEAR ALL BUTTON -->
+            <!-- Clear form inputs and draft pin -->
             <Button
                 android:id="@+id/btnClearAll"
                 android:layout_width="match_parent"
@@ -283,9 +339,6 @@
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
-
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

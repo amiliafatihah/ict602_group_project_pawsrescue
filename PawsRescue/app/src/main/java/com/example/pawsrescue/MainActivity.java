@@ -17,72 +17,52 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.WindowCompat;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+// Login screen that validates credentials against MySQL via login.php
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Disable Edge-to-Edge
+        // Configure status bar and layout
         WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
-
-        // Set Status Bar Colour
-        getWindow().setStatusBarColor(
-                Color.parseColor("#347A27")
-        );
-
-        // Set Layout
+        getWindow().setStatusBarColor(Color.parseColor("#347A27"));
         setContentView(R.layout.activity_main);
 
-        // Username and Password fields
+        // Bind login inputs and password toggle
         EditText etUsername = findViewById(R.id.etUsername);
         EditText etPassword = findViewById(R.id.etPassword);
+        ImageButton btnTogglePassword = findViewById(R.id.btnTogglePassword);
 
-        // Password Eye Button
-        ImageButton btnTogglePassword =
-                findViewById(R.id.btnTogglePassword);
-
-        // Show / Hide Password
+        // Show or hide password text
         btnTogglePassword.setOnClickListener(v -> {
-
             if (etPassword.getTransformationMethod()
                     instanceof PasswordTransformationMethod) {
-
-                // Show password
                 etPassword.setTransformationMethod(
                         HideReturnsTransformationMethod.getInstance()
                 );
-
                 btnTogglePassword.setImageResource(R.drawable.ic_eye);
                 btnTogglePassword.setContentDescription("Hide password");
-
             } else {
-
-                // Hide password
                 etPassword.setTransformationMethod(
                         PasswordTransformationMethod.getInstance()
                 );
-
                 btnTogglePassword.setImageResource(R.drawable.ic_eye_off);
                 btnTogglePassword.setContentDescription("Show password");
             }
-
-            // Keep cursor at the end of the text
             etPassword.setSelection(etPassword.getText().length());
         });
 
-        // Buttons
+        // Clear both input fields
         Button btnClear = findViewById(R.id.btnClear);
-        Button btnLogin = findViewById(R.id.btnLogin);
-
-        // CLEAR Button
         btnClear.setOnClickListener(v -> {
-
             etUsername.setText("");
             etPassword.setText("");
-
             etUsername.requestFocus();
-
             Toast.makeText(
                     MainActivity.this,
                     "Fields cleared",
@@ -90,122 +70,114 @@ public class MainActivity extends AppCompatActivity {
             ).show();
         });
 
-        // LOGIN Button
+        // Validate inputs and call login.php
+        Button btnLogin = findViewById(R.id.btnLogin);
         btnLogin.setOnClickListener(v -> {
-
             String username = etUsername.getText().toString().trim();
             String password = etPassword.getText().toString();
 
-            // Validate Username
             if (username.isEmpty()) {
-
                 etUsername.setError("Please enter username");
                 etUsername.requestFocus();
                 return;
             }
 
-            // Validate Password
             if (password.isEmpty()) {
-
                 etPassword.setError("Please enter password");
                 etPassword.requestFocus();
                 return;
             }
 
-            // Temporary Login (Database not connected yet)
-            Toast.makeText(
-                    MainActivity.this,
-                    "Login successful!",
-                    Toast.LENGTH_SHORT
-            ).show();
+            btnLogin.setEnabled(false);
 
-            // Navigate to Homepage
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    homepage.class
-            );
+            RetrofitClient.getApiService()
+                    .login(new AuthRequest(username, password))
+                    .enqueue(new Callback<AuthResponse>() {
+                        @Override
+                        public void onResponse(Call<AuthResponse> call,
+                                               Response<AuthResponse> response) {
+                            btnLogin.setEnabled(true);
+                            AuthResponse body = response.body();
 
-            // Pass username to Homepage
-            intent.putExtra("username", username);
+                            if (response.isSuccessful() && body != null && body.isOk()) {
+                                // Save logged-in user session for other screens
+                                getSharedPreferences("paws_prefs", MODE_PRIVATE)
+                                        .edit()
+                                        .putString("username", body.getUsername())
+                                        .putInt("user_id", body.getUserId())
+                                        .apply();
 
-            startActivity(intent);
+                                Toast.makeText(
+                                        MainActivity.this,
+                                        "Login successful!",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                                // Open homepage with verified username
+                                Intent intent = new Intent(
+                                        MainActivity.this,
+                                        homepage.class
+                                );
+                                intent.putExtra("username", body.getUsername());
+                                startActivity(intent);
+                            } else {
+                                String msg = (body != null && body.getError() != null)
+                                        ? body.getError()
+                                        : "Invalid username or password (" + response.code() + ")";
+                                Toast.makeText(
+                                        MainActivity.this,
+                                        msg,
+                                        Toast.LENGTH_SHORT
+                                ).show();
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Call<AuthResponse> call, Throwable t) {
+                            btnLogin.setEnabled(true);
+                            Toast.makeText(
+                                    MainActivity.this,
+                                    "Cannot reach server: " + t.getMessage(),
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    });
         });
 
-        // REGISTER Link
-        TextView txtRegisterPage =
-                findViewById(R.id.txtRegisterPage);
-
-        // Add underline
+        // Open registration page
+        TextView txtRegisterPage = findViewById(R.id.txtRegisterPage);
         txtRegisterPage.setPaintFlags(
-                txtRegisterPage.getPaintFlags()
-                        | Paint.UNDERLINE_TEXT_FLAG
+                txtRegisterPage.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG
         );
-
-        // Open Register Page
         txtRegisterPage.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    registerPage.class
-            );
-
+            Intent intent = new Intent(MainActivity.this, registerPage.class);
             startActivity(intent);
         });
 
-        // TOOLBAR
+        // Toolbar menu for About and Exit
         Toolbar toolbar = findViewById(R.id.toolbar);
-
-        // Display Login Menu
         toolbar.inflateMenu(R.menu.menu_login);
-
         toolbar.setOnMenuItemClickListener(item -> {
-
             int id = item.getItemId();
-
             if (id == R.id.menu_about) {
-
-                // Open About Page
-                Intent intent = new Intent(
-                        MainActivity.this,
-                        about.class
-                );
-
+                Intent intent = new Intent(MainActivity.this, about.class);
                 startActivity(intent);
-
                 return true;
-
             } else if (id == R.id.menu_exit) {
-
-                // Show Exit Confirmation Dialog
                 showExitConfirmation();
-
                 return true;
             }
-
             return false;
         });
     }
 
-    // EXIT CONFIRMATION METHOD
+    // Confirm before closing the app
     private void showExitConfirmation() {
-
         new AlertDialog.Builder(MainActivity.this)
                 .setTitle("Exit Paws Rescue")
-                .setMessage(
-                        "Are you sure you want to exit the application?"
-                )
-                .setPositiveButton("Yes", (dialog, which) -> {
-
-                    // Close Application
-                    finishAffinity();
-
-                })
-                .setNegativeButton("No", (dialog, which) -> {
-
-                    // Close Dialog Only
-                    dialog.dismiss();
-
-                })
+                .setMessage("Are you sure you want to exit the application?")
+                .setPositiveButton("Yes", (dialog, which) -> finishAffinity())
+                .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                 .setCancelable(true)
                 .show();
     }
