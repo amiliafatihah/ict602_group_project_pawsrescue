@@ -19,30 +19,30 @@ STEP 3: CONFIGURE CONNECTION
    - If using default XAMPP:
      $username = 'root';
      $password = ''; 
-   - If using MAMP (Mac):
-     $username = 'root';
-     $password = 'root';
 
 USAGE
 -----
 
 1. Access the Web Interface:
    Open your browser and go to:
-   http://localhost/hazard_tracker/index.php
+   http://localhost/pet_tracker/index.php
    
    - Use the form to submit a few hazard reports.
    - Verify that they appear in the HTML table below the form.
 
 2. Access the JSON API:
    Open your browser and go to:
-   http://localhost/hazard_tracker/api.php
+   http://localhost/pet_tracker/api.php
 
    - This will display raw data in JSON format.
-   - Note: It only displays hazards reported in the last 36 hours.
+   - Note: It only displays pet issues reported.
 
 FILE STRUCTURE EXPLAINED
 ------------------------
-- hazards.sql  : The blueprint for the database structure.
-- config.php   : Contains the database credentials. Included by other files.
-- index.php    : The "View". Contains HTML and Form logic for humans.
-- api.php      : The "Endpoint". Contains logic to output machine-readable data.
+- pet_tracker.sql : Database export containing the schema and data for `users` and `pet_reports`.
+- config.php      : Database connection settings and timezone configuration, included by other PHP files.
+- index.php       : Web view with an HTML report form and map displaying existing pet reports.
+- api.php         : REST-style JSON endpoint (GET/POST) used by the Android app and map views to read/submit reports.
+- login.php       : Authenticates user credentials against `users` using password verification.
+- register.php    : Registers new users into `users` with password hashing.
+- README.txt      : Setup and usage notes for the `pet_tracker` backend.
